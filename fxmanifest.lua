@@ -5,7 +5,7 @@ lua54 'yes'
 name 'SteeringAngleSimulation'
 author 'cmdrGreen & Nameless for EESFivePD'
 description 'StickyWheels - realistic steering angle hold and self-centering'
-version '2.0.0'
+version '2.0.2'
 
 client_scripts {
     'config.lua',

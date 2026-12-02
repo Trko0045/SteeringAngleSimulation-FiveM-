@@ -18,18 +18,6 @@ Config.DebugCommand  = 'stickydebug'  -- toggles Config.Debug for that player on
 Config.StopSpeed = 0.5 -- m/s; below this a vehicle counts as standing still
 
 ------------------------------------------------------------------------
--- Steering lock (how far the wheels can turn)
-------------------------------------------------------------------------
--- Final angle = (vehicle's own angle * Multiplier) + ExtraDegrees, capped at MaxDegrees.
--- Example: a car with 40 degrees, Multiplier 1.25, ExtraDegrees 0  -> 50 degrees.
-Config.SteeringLock = {
-    Enabled      = false, -- false = keep every vehicle's original steering angle
-    Multiplier   = 1.0,   -- 1.0 = unchanged, 1.25 = 25% more, 0.8 = 20% less
-    ExtraDegrees = 0.0,   -- degrees added on top (can be negative)
-    MaxDegrees   = 70.0,  -- hard cap so cars don't fold their wheels into the body
-}
-
-------------------------------------------------------------------------
 -- Wheel recovery (self-centering when you let go while rolling)
 ------------------------------------------------------------------------
 Config.Recovery = {

@@ -4,7 +4,7 @@
 
 **Realistic steering for FiveM: wheels that stay where you leave them.**
 
-![Version](https://img.shields.io/badge/version-2.0.0-blue)
+![Version](https://img.shields.io/badge/version-2.0.2-blue)
 ![FiveM](https://img.shields.io/badge/FiveM-cerulean-orange)
 ![Lua](https://img.shields.io/badge/Lua-5.4-2C2D72)
 ![Standalone](https://img.shields.io/badge/framework-standalone-success)
@@ -23,7 +23,6 @@ By **cmdrGreen** & **Nameless**, [EESFivePD](https://eesfivepd.dk)
 - **Sticky wheels:** the wheels keep their angle while you stand still, with the engine on or off
 - **Real steering axle feel:** the wheels straighten on their own when you roll, faster the faster you go
 - **Parked cars keep their wheels turned** after you get out
-- **Adjustable steering angle:** give cars more (or less) steering lock, with a safety cap
 - **Adjustable recovery:** set how much the wheels straighten and how fast
 - **Keyboard and controller** support
 - **Per-player toggle** with `/stickywheels`, remembered between sessions
@@ -51,18 +50,6 @@ By **cmdrGreen** & **Nameless**, [EESFivePD](https://eesfivepd.dk)
 
 Everything is set in `config.lua`. These are the most important options and their default values.
 
-### Steering angle
-
-```lua
-Config.SteeringLock = {
-    Enabled      = false, -- false = every vehicle keeps its original angle
-    Multiplier   = 1.0,   -- 1.25 = 25% more angle, 0.8 = 20% less
-    ExtraDegrees = 0.0,   -- fixed degrees added on top (can be negative)
-    MaxDegrees   = 70.0,  -- hard cap
-}
-```
-The final angle is calculated as `(vehicle angle × Multiplier) + ExtraDegrees`, capped at `MaxDegrees`.
-
 ### Wheel recovery (self-centering)
 
 ```lua
@@ -83,7 +70,6 @@ The recovery rate per second is `BaseSpeed + SpeedFactor × speed (m/s)`.
 | `ToggleCommand` | `'stickywheels'` | Player on/off command (`false` disables the command) |
 | `DebugCommand` | `'stickydebug'` | Debug toggle command (`false` disables the command) |
 | `StopSpeed` | `0.5` | Speed in m/s below which a vehicle counts as stopped |
-| `SteeringLock.*` | see above | Steering angle settings |
 | `Recovery.*` | see above | Self-centering settings |
 | `HoldWhenStopped` | `true` | Hold the angle while sitting in a stopped vehicle |
 | `ParkedHold.Enabled` | `true` | Keep the wheels turned after getting out |
@@ -119,7 +105,6 @@ exports['SteeringAngleSimulation']:GetSavedAngle()    -- current held angle in d
 ## 🧩 Compatibility
 
 - **Engine on/off scripts:** if the driver jitters with the engine off, your engine script is calling `SetVehicleEngineOn` every frame. Change it so the call only happens when the engine state changes, and pass `true` as the 4th argument (`disableAutoStart`) when turning the engine off.
-- **Steering lock:** this uses `SetVehicleHandlingFloat` on the vehicle you drive. Each vehicle's original value is restored when the resource stops. If the new angle doesn't show right away, get out and back in once.
 - **Frameworks:** works with any framework or with none.
 
 ---
@@ -139,13 +124,18 @@ exports['SteeringAngleSimulation']:GetSavedAngle()    -- current held angle in d
 ## 📝 Changelog
 
 <details>
+<summary><b>2.0.2</b>: steering lock removed</summary>
+
+- Removed the `SteeringLock` settings. GTA builds a vehicle's handling when it's created, so the angle can't be changed reliably at runtime. Use the vehicle's `handling.meta` (`fSteeringLock`) instead.
+</details>
+
+<details>
 <summary><b>2.0.0</b>: release build</summary>
 
 - Escrow-ready (everything except `config.lua` is protected)
-- New `config.lua` with steering lock (multiplier, extra degrees, max), recovery (amount, base speed, speed factor), parked hold limits, exclusions and notifications
+- New `config.lua` with recovery (amount, base speed, speed factor), parked hold limits, exclusions and notifications
 - `/stickywheels` toggle remembered per player, and exports added
 - Config values are validated so bad entries can't break the script
-- Original steering lock restored when the resource stops
 </details>
 
 <details>
